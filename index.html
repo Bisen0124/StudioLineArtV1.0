@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+  <title>Document</title>
+</head>
+<style>
+  body {
+    margin: 0;
+    background-image: url("./Assets/body-bg.webp");
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  .header {
+    position: relative;
+  }
+
+  video {
+    max-width: 100%;
+    position: absolute;
+    width: 100%;
+  }
+
+  .video_texture {
+    position: relative;
+    /* filter: drop-shadow(0 -10mm 4mm rgba(0, 0, 0, 0.5)); */
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .nav {
+    z-index: 1;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    top: 25px;
+  }
+
+  .nav li {
+    list-style-type: none;
+  }
+
+  .nav li img {
+    -webkit-filter: drop-shadow(5px 5px 5px #222);
+    filter: drop-shadow(5px 5px 5px #222);
+  }
+
+  .logo {
+    z-index: 1;
+    left: 150px;
+    filter: invert(1);
+  }
+
+  .logo__nav {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    max-width: 100%;
+    justify-content: center;
+    padding: 0 50px;
+  }
+
+  .portfolio_wrapper .portfolio .Ptitle,
+  .Ttitle {
+    width: 300px;
+    transform: rotate(3deg);
+    margin: 16px auto;
+    display: flex;
+    padding: 15px;
+    -webkit-filter: drop-shadow(5px 5px 5px #222);
+    filter: drop-shadow(5px 5px 5px #222);
+  }
+
+  .portfolio__inner {
+    display: grid;
+    position: relative;
+    align-items: end;
+    grid-template-columns: 60% auto;
+  }
+
+  /* .hero_one,
+    .hero_three {
+      height: 500px;
+      position: relative;
+      width: 50%;
+      background: url("./Assets/Environment-Creation.png");
+      background-repeat: no-repeat !important;
+      background-size: cover !important;
+      background-position: center !important;
+      border-radius: 20px 100px 0 100px;
+    } */
+
+  .hero_two,
+  .hero_four {
+    background: black;
+    width: 100%;
+    height: 200px;
+    color: white;
+    padding: 20px;
+  }
+
+  .portfolio_wrapper {
+    position: relative;
+  }
+
+  .car-2 {
+    position: absolute;
+    top: 34px;
+    right: 64px;
+    width: 500px;
+  }
+
+  .car-2 img,
+  img.play_product {
+    border-radius: 50px;
+  }
+
+  .p_two {
+    margin: 80px 0;
+  }
+
+  .p_two .hero_one {
+    order: 2;
+  }
+
+  .product-2 {
+    left: 64px !important;
+  }
+
+  .product-3 {
+    position: absolute;
+    top: 0;
+    right: 99px;
+    width: 435px;
+  }
+
+  .portfolio__pattern {
+    position: absolute;
+    z-index: 10;
+    width: 100%;
+    top: -16px;
+  }
+
+  section.team_wrapper {
+    margin-top: 81px;
+  }
+
+  .team__inner__wrapper {
+    position: relative;
+    z-index: 10;
+    padding: 50px;
+  }
+
+  .team__inner__wrapper .col-md-5 {
+    box-shadow: -10px 7px 0px 0px #000000;
+    border: 2px solid #000000;
+    border-radius: 10px 60px 10px 10px;
+    position: relative;
+  }
+
+  .team__inner__wrapper .col-md-5::before {
+    content: "";
+    position: absolute;
+    background: black;
+    width: 2px;
+    height: 89px;
+    right: 27px;
+    transform: rotate(320deg);
+  }
+
+  .team__inner__wrapper .col-md-5::after {
+    content: "";
+    height: 186px;
+    background: black;
+    position: absolute;
+    width: 2px;
+    right: 112px;
+    transform: rotate(38deg);
+    top: -9px;
+  }
+
+  .team__inner__wrapper .col-md-5 h5 {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+  }
+
+  .about_pattern {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+  }
+
+  .about__card {
+    padding-bottom: 120px;
+  }
+  .nav_texturing{
+    position: absolute;
+    max-width: 100%;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+</style>
+
+<body>
+  <section class="position-relative">
+    <div class="header">
+      <div class="logo__nav">
+        <img src="./Assets/nav-txt.webp" alt="Nav Texturing" class="nav_texturing">
+        <img src="./Assets/our-logo.png" alt="StudioLineArt" width="150px" class="logo" />
+        <ul class="nav container">
+          <li>
+            <img src="./Assets/portfolio-red.png" width="150px" alt="wall-push" />
+          </li>
+          <li><img src="./Assets/team.png" width="150px" alt="wall-push" /></li>
+          <li>
+            <img src="./Assets/about.png" width="150px" alt="wall-push" />
+          </li>
+          <li>
+            <img src="./Assets/contact.png" width="150px" alt="wall-push" />
+          </li>
+        </ul>
+      </div>
+      <video autoplay loop muted class="video" preload="none" loading="lazy" src="./Assets/temple_Sequence.mp4"></video>
+      <img src="./Assets/rm434-007.png" class="video_texture" />
+    </div>
+  </section>
+
+  <section class="portfolio_wrapper container-fluid">
+    <img src="./Assets/portfolio-patch.webp" class="mw-100 portfolio__pattern" />
+    <div class="portfolio">
+      <img src="./Assets/portfolio-yello.png" alt="portfolio-title" class="Ptitle" />
+      <div class="portfolio__inner position-relative">
+        <div class="hero_one">
+          <img src="./Assets/Environment-Creation.png" alt="" class="mw-100">
+        </div>
+        <div class="hero_two">
+          Animation and Post-production
+        </div>
+        <!-- <div class="car-2">
+            <img
+              src="./Assets/hero.png"
+              alt="portfolio-title"
+              class="play_car"
+            /> -->
+      </div>
+    </div>
+    <div class="portfolio__inner position-relative p_two">
+      <div class="hero_one">
+        <img src="./Assets/hero.png" alt="hero car" class="mw-100">
+      </div>
+      <div class="hero_four text-end">
+        Animation and Post-production
+      </div>
+      <!-- <div class="car-2 product-2">
+            <img
+              src="./Assets/hero.png"
+              alt="portfolio-title"
+              class="play_car"
+            /> -->
+    </div>
+    </div>
+    <div class="portfolio__inner position-relative">
+      <div class="hero_one">
+        <img src="./Assets/2d-animation-2.png" alt="2D animation" class="mw-100">
+      </div>
+      <div class="hero_two">
+        Animation and Post-production
+      </div>
+      <!-- <div class="car-2 product-3">
+            <img
+              src="./Assets/2d-animation-2.png"
+              alt="portfolio-title"
+              class="play_car"
+            /> -->
+    </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="team_wrapper container">
+    <img src="./Assets/team-heading.png" alt="team-title" class="Ttitle" />
+    <div class="row team__inner__wrapper justify-content-around gap-5">
+      <div class="col-md-5">
+        <img src="./Assets/medium-shot-man-looking-camera-removebg-preview.png" alt="team01"
+          class="mw-100 team__people" />
+        <h4>Akshay Kale</h4>
+        <h5>LRC | FX Artist</h5>
+      </div>
+      <div class="col-md-5">
+        <img src="./Assets/medium-shot-man-looking-camera-removebg-preview.png" alt="team01"
+          class="mw-100 team__people" />
+        <h4>Akshay Bedarkar</h4>
+        <h5>3D Animator</h5>
+      </div>
+      <div class="col-md-5">
+        <img src="./Assets/medium-shot-man-looking-camera-removebg-preview.png" alt="team01"
+          class="mw-100 team__people" />
+        <h4>Abhay Gade</h4>
+        <h5>2D Animator</h5>
+      </div>
+      <div class="col-md-5">
+        <img src="./Assets/medium-shot-man-looking-camera-removebg-preview.png" alt="team01"
+          class="mw-100 team__people" />
+        <h4>Sandeep Bisen</h4>
+        <h5>
+          Project<br />
+          Cordinator
+        </h5>
+      </div>
+    </div>
+  </section>
+
+  <section class="about__wrapper position-relative">
+    <img src="./Assets/about-texture.webp" alt="about-texture" class="mw-100 position-absolute h-100 w-100" />
+    <div class="container p-4">
+      <img src="./Assets/about-us-title.png" alt="team-title" class="Ttitle" />
+      <div class="row justify-content-between about__card">
+        <div class="col-md-5 p-0">
+          <div class="about_bg">
+            <img src="./Assets/2d-animation-2.png" alt="2D animation" class="mw-100" />
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="about_info">
+            <h5>
+              At Studio Lineart, we bring imagination to life through our
+              passion for animation and post-production. With a team of
+              skilled artists and creators, we craft compelling visuals that
+              inspire, engage, and leave a lasting impact.
+            </h5>
+            <h3>Our Expertise</h3>
+            <ul>
+              <li>Props Design & Background Painting</li>
+              <li>Product Visualization & ArchViz</li>
+              <li>2D Animation & Motion Graphics</li>
+              <li>3D Animation</li>
+              <li>
+                Environment Creation & FX Simulation (Particles, Pyro, Flip,
+                RBD)
+              </li>
+              <li>Set & Props Modeling & Texturing</li>
+              <li>2D Advertisement Animation</li>
+            </ul>
+            <h5>
+              We are dedicated to transforming your vision into reality with
+              stunning visuals and world-class animation. At Studio Lineart,
+              every project is an opportunity to push creative boundaries and
+              deliver extraordinary results.
+            </h5>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+
+</html>
